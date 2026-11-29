@@ -22,4 +22,4 @@ WORKDIR /app
 COPY --from=build /src/target/api-simples-nacional.jar app.jar
 COPY --from=build /src/calculadora ./calculadora
 EXPOSE 80
-CMD ["sh","-c","exec java -XX:-UseBASE64Intrinsics -XX:+UseSerialGC -Xss512k -XX:MaxRAMPercentage=70 -Djava.io.tmpdir=/tmp -Dspring.profiles.active=offline -Dserver.port=${PORT:-80} -jar app.jar"]
+CMD ["sh","-c","exec java -XX:-UseBASE64Intrinsics -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k -Dspring.jmx.enabled=false -XX:MaxRAMPercentage=70 -Djava.io.tmpdir=/tmp -Dspring.profiles.active=offline -Dserver.port=${PORT:-80} -jar app.jar"]
